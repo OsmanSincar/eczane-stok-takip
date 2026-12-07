@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.IlacEkleController"
+      styleClass="view-root"
+      spacing="18">
+
+    <Label fx:id="lblBaslik" text="Yeni İlaç Ekle" styleClass="view-title"/>
+
+    <GridPane hgap="16" vgap="14" styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="160"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="İlaç Adı:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfIlacAdi" promptText="Ör: Parol 500 mg Tablet" styleClass="form-field"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Barkod:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfBarkod" promptText="Ör: 8699514010012" styleClass="form-field"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Etken Madde:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfEtken" promptText="Ör: Parasetamol" styleClass="form-field"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Tedarikçi:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbTedarikci" promptText="Tedarikçi seçiniz" styleClass="form-field" maxWidth="Infinity"
+                  GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblStok" text="Başlangıç Stok Miktarı:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfStok" promptText="Ör: 50" styleClass="form-field"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label fx:id="lblKritikSeviye" text="Kritik Stok Seviyesi:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfKritikSeviye" text="10" promptText="Ör: 10" styleClass="form-field"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Alış Fiyatı (₺):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfAlis" promptText="Ör: 24.50" styleClass="form-field"
+                   GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+        <Label text="Satış Fiyatı (₺):" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfSatis" promptText="Ör: 42.00" styleClass="form-field"
+                   GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+        <Label text="Son Kullanma Tarihi:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpSkt" styleClass="form-field" maxWidth="Infinity"
+                    GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="btnKaydet" text="Kaydet" onAction="#kaydet" styleClass="primary-button"/>
+        <Button fx:id="btnTemizle" text="Temizle" onAction="#temizle" styleClass="secondary-button"/>
+        <Button fx:id="btnIptal" text="İptal" onAction="#iptal" styleClass="secondary-button" visible="false" managed="false"/>
+    </HBox>
+
+</VBox>

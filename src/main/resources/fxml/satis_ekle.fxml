@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.SatisEkleController"
+      styleClass="view-root"
+      spacing="18">
+
+    <Label text="Satış Yap" styleClass="view-title"/>
+
+    <GridPane hgap="16" vgap="14" styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="Tarih:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <DatePicker fx:id="dpTarih" styleClass="form-field" maxWidth="Infinity"
+                    GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="İlaç Seçimi:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <ComboBox fx:id="cbIlac" promptText="Listeden ilaç seçin veya barkod okutun" styleClass="form-field" maxWidth="Infinity"
+                  GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Barkod:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfBarkod" promptText="İlaç barkodu" styleClass="form-field"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Stok &amp; SKT Bilgisi:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblStokBilgi" text="Henüz ilaç seçilmedi" styleClass="info-badge" maxWidth="Infinity"
+               GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Adet:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfAdet" promptText="Ör: 2" styleClass="form-field"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Birim Fiyat (₺):" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfBirimFiyat" promptText="Otomatik doldurulur" styleClass="form-field"
+                   GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Toplam Tutar (₺):" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextField fx:id="tfToplamTutar" promptText="Otomatik hesaplanır" editable="false" styleClass="form-field"
+                   GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <HBox spacing="14" alignment="CENTER">
+        <Button fx:id="btnHesapla" text="Hesapla" onAction="#hesapla" styleClass="secondary-button"/>
+        <Button fx:id="btnKaydet" text="Satışı Kaydet" onAction="#satisKaydet" styleClass="primary-button"/>
+        <Button fx:id="btnTemizle" text="Temizle" onAction="#temizle" styleClass="secondary-button"/>
+    </HBox>
+
+</VBox>

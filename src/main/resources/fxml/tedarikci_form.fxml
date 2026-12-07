@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.TedarikciFormController"
+      styleClass="view-root"
+      prefWidth="520"
+      spacing="16">
+
+    <Label text="Tedarikçi Bilgisi" styleClass="view-title"/>
+
+    <GridPane hgap="14" vgap="14" styleClass="form-grid">
+        <columnConstraints>
+            <ColumnConstraints halignment="RIGHT" minWidth="120"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+
+        <Label text="ID:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtID" editable="false" styleClass="form-field"
+                   GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Tedarikçi Adı:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtAd" promptText="Örn: ABC İlaç Sanayi" styleClass="form-field"
+                   GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Telefon:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtTelefon" promptText="Örn: 0212 555 55 55" styleClass="form-field"
+                   GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="E-posta:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtEmail" promptText="Örn: info@firma.com" styleClass="form-field"
+                   GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Yetkili Kişi:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtYetkili" promptText="Örn: Mehmet Yılmaz" styleClass="form-field"
+                   GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Adres:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextArea fx:id="txtAdres" promptText="Açık adres" prefRowCount="3" wrapText="true" styleClass="form-field"
+                  GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label fx:id="lblHataMesaj" text="" wrapText="true" styleClass="error-message" alignment="CENTER" maxWidth="Infinity"/>
+
+    <HBox spacing="12" alignment="CENTER">
+        <Button fx:id="btnKaydet" text="Kaydet" onAction="#handleKaydet" styleClass="primary-button"/>
+        <Button fx:id="btnIptal" text="İptal" onAction="#handleIptal" styleClass="secondary-button"/>
+    </HBox>
+
+</VBox>

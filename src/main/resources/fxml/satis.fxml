@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.SatisController"
+      styleClass="view-root"
+      spacing="16">
+
+    <Label text="Satış Geçmişi" styleClass="view-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Label text="Başlangıç:"/>
+        <DatePicker fx:id="dpBaslangic" styleClass="form-field"/>
+
+        <Label text="Bitiş:"/>
+        <DatePicker fx:id="dpBitis" styleClass="form-field"/>
+
+        <Button fx:id="btnFiltrele" text="Filtrele" onAction="#filtrele" styleClass="primary-button"/>
+        <Button fx:id="btnTemizle" text="Temizle" onAction="#filtreTemizle" styleClass="secondary-button"/>
+    </HBox>
+
+    <TableView fx:id="tableSatis" VBox.vgrow="ALWAYS" styleClass="view-table">
+        <columns>
+            <TableColumn fx:id="colSatisId" text="Satış ID" prefWidth="90"/>
+            <TableColumn fx:id="colTarih" text="Tarih" prefWidth="115"/>
+            <TableColumn fx:id="colIlacAdi" text="İlaç Adı" prefWidth="240"/>
+            <TableColumn fx:id="colAdet" text="Adet" prefWidth="80"/>
+            <TableColumn fx:id="colBirimFiyat" text="Birim Fiyat (₺)" prefWidth="130"/>
+            <TableColumn fx:id="colToplamTutar" text="Toplam Tutar (₺)" prefWidth="140"/>
+        </columns>
+    </TableView>
+
+    <HBox styleClass="summary-bar" alignment="CENTER_RIGHT">
+        <Label fx:id="lblKayitSayisi" text="Toplam 0 satış" styleClass="section-title"/>
+        <Label fx:id="lblToplamCiro" text="Toplam Ciro: 0,00 ₺" styleClass="section-title"/>
+    </HBox>
+
+</VBox>

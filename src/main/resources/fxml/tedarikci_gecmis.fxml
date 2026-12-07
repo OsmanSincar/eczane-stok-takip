@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.TedarikciGecmisController"
+      styleClass="view-root"
+      prefWidth="860"
+      prefHeight="540"
+      spacing="16">
+
+    <Label text="Tedarikçi Alım Geçmişi" styleClass="view-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Label text="Tedarikçi:"/>
+        <ComboBox fx:id="cbTedarikci" promptText="Tümü" prefWidth="210" styleClass="form-field"/>
+
+        <Label text="Başlangıç:"/>
+        <DatePicker fx:id="dpBaslangic" styleClass="form-field" prefWidth="135"/>
+
+        <Label text="Bitiş:"/>
+        <DatePicker fx:id="dpBitis" styleClass="form-field" prefWidth="135"/>
+
+        <Button fx:id="btnFiltrele" text="Filtrele" onAction="#filtrele" styleClass="primary-button"/>
+        <Button fx:id="btnTemizle" text="Temizle" onAction="#filtreTemizle" styleClass="secondary-button"/>
+    </HBox>
+
+    <TableView fx:id="tableGecmis" VBox.vgrow="ALWAYS" styleClass="view-table">
+        <columns>
+            <TableColumn fx:id="colIslemId" text="İşlem ID" prefWidth="85"/>
+            <TableColumn fx:id="colTarih" text="Tarih" prefWidth="105"/>
+            <TableColumn fx:id="colTedarikci" text="Tedarikçi" prefWidth="190"/>
+            <TableColumn fx:id="colIlacAdi" text="İlaç Adı" prefWidth="190"/>
+            <TableColumn fx:id="colAdet" text="Adet" prefWidth="70"/>
+            <TableColumn fx:id="colAlisFiyati" text="Alış Fiyatı (₺)" prefWidth="110"/>
+            <TableColumn fx:id="colToplamTutar" text="Toplam Tutar (₺)" prefWidth="130"/>
+        </columns>
+    </TableView>
+
+    <HBox styleClass="summary-bar" alignment="CENTER_RIGHT">
+        <Label fx:id="lblToplamIslem" text="Toplam 0 işlem" styleClass="section-title"/>
+        <Label fx:id="lblToplamHarcama" text="Toplam Alım: 0,00 ₺" styleClass="section-title"/>
+    </HBox>
+
+</VBox>

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.TedarikciController"
+      styleClass="view-root"
+      spacing="16">
+
+    <Label text="Tedarikçiler" styleClass="view-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Button text="+ Yeni Ekle" onAction="#handleEkle" styleClass="primary-button"/>
+        <Button text="Güncelle" onAction="#handleGuncelle" styleClass="secondary-button"/>
+        <Button text="Sil" onAction="#handleSil" styleClass="btn-destructive"/>
+        <Button text="Alım Geçmişi" onAction="#handleGecmis" styleClass="btn-ghost"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <TextField fx:id="tfFiltre" promptText="Ad, yetkili, telefon, e-posta..." styleClass="search-field" prefWidth="230"/>
+        <Button fx:id="btnAra" text="Ara" onAction="#filtrele" styleClass="primary-button"/>
+        <Button fx:id="btnTemizle" text="Temizle" onAction="#filtreTemizle" styleClass="secondary-button"/>
+    </HBox>
+
+    <TableView fx:id="tedarikciTable" VBox.vgrow="ALWAYS" styleClass="view-table">
+        <columns>
+            <TableColumn fx:id="colID" text="ID" prefWidth="75"/>
+            <TableColumn fx:id="colAd" text="Tedarikçi Adı" prefWidth="185"/>
+            <TableColumn fx:id="colYetkili" text="Yetkili" prefWidth="130"/>
+            <TableColumn fx:id="colTelefon" text="Telefon" prefWidth="130"/>
+            <TableColumn fx:id="colEmail" text="E-posta" prefWidth="175"/>
+            <TableColumn fx:id="colAdres" text="Adres" prefWidth="230"/>
+        </columns>
+    </TableView>
+
+</VBox>

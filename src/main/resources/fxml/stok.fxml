@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.StokController"
+      styleClass="view-root"
+      spacing="16">
+
+    <Label text="Stok Durumu" styleClass="view-title"/>
+
+    <HBox spacing="8" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Button fx:id="btnTumStok" text="Tüm Stok" onAction="#tumStokGoster" styleClass="secondary-button"/>
+        <Button fx:id="btnKritik" text="Kritik &amp; Bitenler" onAction="#kritikStokGoster" styleClass="secondary-button"/>
+        <Button fx:id="btnSkt" text="SKT Yaklaşanlar" onAction="#sktYaklasanlar" styleClass="secondary-button"/>
+
+        <Separator orientation="VERTICAL"/>
+
+        <Button fx:id="btnStokEkle" text="+ Stok Ekle" onAction="#stokEkle" styleClass="primary-button"/>
+        <Button fx:id="btnKritikAyarla" text="Kritik Seviye" onAction="#kritikSeviyeAyarla" styleClass="btn-ghost"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <TextField fx:id="tfFiltre" promptText="İlaç, barkod veya tedarikçi" styleClass="search-field" prefWidth="210"/>
+        <Button fx:id="btnAra" text="Ara" onAction="#filtrele" styleClass="primary-button"/>
+    </HBox>
+
+    <TableView fx:id="tableStok" VBox.vgrow="ALWAYS" styleClass="view-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="colBarkod" text="Barkod" prefWidth="120"/>
+            <TableColumn fx:id="colAd" text="İlaç Adı" prefWidth="170"/>
+            <TableColumn fx:id="colEtken" text="Etken Madde" prefWidth="150"/>
+            <TableColumn fx:id="colTedarikci" text="Tedarikçi" prefWidth="150"/>
+            <TableColumn fx:id="colStokMiktar" text="Stok" prefWidth="70"/>
+            <TableColumn fx:id="colKritikSeviye" text="Kritik" prefWidth="70"/>
+            <TableColumn fx:id="colSkt" text="SKT" prefWidth="95"/>
+            <TableColumn fx:id="colDurum" text="Durum" prefWidth="90"/>
+        </columns>
+    </TableView>
+
+</VBox>

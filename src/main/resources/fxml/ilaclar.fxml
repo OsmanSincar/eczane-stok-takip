@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.IlaclarController"
+      styleClass="view-root"
+      spacing="16">
+
+    <Label text="İlaç Listesi" styleClass="view-title"/>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="toolbar">
+        <Button fx:id="btnYeniIlac" text="+ Yeni İlaç" onAction="#handleYeniIlac" styleClass="primary-button"/>
+        <Button fx:id="btnDuzenle" text="Düzenle" onAction="#handleDuzenle" styleClass="secondary-button"/>
+        <Button fx:id="btnSil" text="Seçili İlacı Sil" onAction="#handleSil" styleClass="btn-destructive"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <TextField fx:id="tfArama" promptText="İlaç adı, barkod, etken madde..." styleClass="search-field" prefWidth="240"/>
+        <Button text="Ara" onAction="#handleAra" styleClass="primary-button"/>
+        <Button text="Temizle" onAction="#handleTemizle" styleClass="secondary-button"/>
+    </HBox>
+
+    <TableView fx:id="tableIlac" VBox.vgrow="ALWAYS" styleClass="view-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+            <TableColumn fx:id="colBarkod" text="Barkod" prefWidth="125"/>
+            <TableColumn fx:id="colAd" text="İlaç Adı" prefWidth="170"/>
+            <TableColumn fx:id="colEtken" text="Etken Madde" prefWidth="165"/>
+            <TableColumn fx:id="colTedarikci" text="Tedarikçi" prefWidth="165"/>
+            <TableColumn fx:id="colStok" text="Stok" prefWidth="65"/>
+            <TableColumn fx:id="colAlisFiyati" text="Alış (₺)" prefWidth="85"/>
+            <TableColumn fx:id="colSatisFiyati" text="Satış (₺)" prefWidth="85"/>
+            <TableColumn fx:id="colSkt" text="SKT" prefWidth="95"/>
+        </columns>
+    </TableView>
+
+</VBox>

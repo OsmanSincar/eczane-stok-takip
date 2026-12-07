@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainLayout"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.eczane.controller.MainController"
+            styleClass="app-root">
+
+    <left>
+        <VBox styleClass="sidebar">
+            <Label text="Eczane Stok" styleClass="sidebar-title"/>
+            <Label text="Stok, Satış ve Tedarik Yönetimi" styleClass="sidebar-subtitle"/>
+
+            <Label text="GENEL" styleClass="nav-section-label"/>
+            <Button fx:id="btnDashboard" text="Kontrol Paneli" onAction="#openDashboard" styleClass="nav-button"/>
+            <Button fx:id="btnArama" text="Gelişmiş Arama" onAction="#openArama" styleClass="nav-button"/>
+
+            <Label text="ENVANTER" styleClass="nav-section-label"/>
+            <Button fx:id="btnIlaclar" text="İlaç Listesi" onAction="#openIlaclar" styleClass="nav-button"/>
+            <Button fx:id="btnIlacEkle" text="Yeni İlaç Ekle" onAction="#openIlacEkle" styleClass="nav-button"/>
+            <Button fx:id="btnStok" text="Stok Durumu" onAction="#openStok" styleClass="nav-button"/>
+
+            <Label text="İŞLEMLER" styleClass="nav-section-label"/>
+            <Button fx:id="btnSatisEkle" text="Satış Yap" onAction="#openSatisEkle" styleClass="nav-button"/>
+            <Button fx:id="btnSatis" text="Satış Geçmişi" onAction="#openSatis" styleClass="nav-button"/>
+
+            <Label text="TEDARİK" styleClass="nav-section-label"/>
+            <Button fx:id="btnTedarikci" text="Tedarikçiler" onAction="#openTedarikci" styleClass="nav-button"/>
+            <Button fx:id="btnTedarikciGecmis" text="Alım Geçmişi" onAction="#openTedarikciGecmis" styleClass="nav-button"/>
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea"/>
+    </center>
+
+</BorderPane>

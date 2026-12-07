@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.eczane.controller.DashboardController"
+      styleClass="view-root"
+      spacing="18">
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Kontrol Paneli" styleClass="view-title" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+        <Button text="+ Satış Yap" onAction="#goSatisYap" styleClass="primary-button"/>
+        <Button text="+ Yeni İlaç" onAction="#goIlacEkle" styleClass="secondary-button"/>
+        <Button text="Stok Durumu" onAction="#goStok" styleClass="secondary-button"/>
+    </HBox>
+
+    <GridPane hgap="14" vgap="14">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+            <ColumnConstraints percentWidth="25"/>
+        </columnConstraints>
+
+        <VBox styleClass="kpi-card, kpi-card-info" GridPane.columnIndex="0">
+            <Label text="TOPLAM İLAÇ ÇEŞİDİ" styleClass="kpi-title"/>
+            <Label fx:id="lblToplamIlac" text="0" styleClass="kpi-value"/>
+            <Label fx:id="lblToplamStok" text="Toplam 0 kutu stok" styleClass="kpi-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, kpi-card-warning" GridPane.columnIndex="1">
+            <Label text="KRİTİK / TÜKENEN STOK" styleClass="kpi-title"/>
+            <Label fx:id="lblKritikSayisi" text="0" styleClass="kpi-value"/>
+            <Label fx:id="lblTukenenSayisi" text="0 ilaç tamamen tükendi" styleClass="kpi-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, kpi-card-danger" GridPane.columnIndex="2">
+            <Label text="SKT YAKLAŞAN (3 AY)" styleClass="kpi-title"/>
+            <Label fx:id="lblSktYaklasan" text="0" styleClass="kpi-value"/>
+            <Label fx:id="lblTedarikciSayisi" text="0 kayıtlı tedarikçi" styleClass="kpi-subtitle"/>
+        </VBox>
+
+        <VBox styleClass="kpi-card, kpi-card-info" GridPane.columnIndex="3">
+            <Label text="BUGÜNKÜ SATIŞ CİROSU" styleClass="kpi-title"/>
+            <Label fx:id="lblBugunkuCiro" text="0,00 ₺" styleClass="kpi-value"/>
+            <Label fx:id="lblToplamCiro" text="Genel toplam: 0,00 ₺" styleClass="kpi-subtitle"/>
+        </VBox>
+    </GridPane>
+
+    <GridPane hgap="16" vgap="10" VBox.vgrow="ALWAYS">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="58"/>
+            <ColumnConstraints percentWidth="42"/>
+        </columnConstraints>
+        <rowConstraints>
+            <RowConstraints vgrow="ALWAYS"/>
+        </rowConstraints>
+
+        <VBox spacing="8" GridPane.columnIndex="0" VBox.vgrow="ALWAYS">
+            <Label text="Acil Stok ve SKT Uyarıları" styleClass="section-title"/>
+            <TableView fx:id="tableAcil" VBox.vgrow="ALWAYS" styleClass="view-table">
+                <columns>
+                    <TableColumn fx:id="colAcilAd" text="İlaç Adı" prefWidth="190"/>
+                    <TableColumn fx:id="colAcilMiktar" text="Stok" prefWidth="70"/>
+                    <TableColumn fx:id="colAcilSkt" text="SKT" prefWidth="105"/>
+                    <TableColumn fx:id="colAcilDurum" text="Durum" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </VBox>
+
+        <VBox spacing="8" GridPane.columnIndex="1" VBox.vgrow="ALWAYS">
+            <Label text="Son Sistem Etkinlikleri" styleClass="section-title"/>
+            <ListView fx:id="listLoglar" VBox.vgrow="ALWAYS" styleClass="view-table"/>
+        </VBox>
+    </GridPane>
+
+</VBox>
